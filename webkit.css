@@ -1,0 +1,238 @@
+/* ============================================================================
+   SMARTOS - Steam Store and Steam Community browser views
+   ----------------------------------------------------------------------------
+   The most conservative sheet in the theme. These are Steam's own web pages in a
+   CEF view: they carry prices, checkout, account controls and third-party
+   artwork. Nothing here changes layout, hides content, intercepts input or
+   restyles anything a purchase decision depends on. Only the water, the top bar,
+   the page chrome and text that would otherwise be unreadable on a dark field
+   are touched.
+   ============================================================================ */
+
+/* ============================================================================
+   1. THE WATER
+   The gradient runs to a flat abyss base and stops repeating, so long pages stay
+   dark instead of falling through to a bright band past the last stop.
+   ============================================================================ */
+
+html:root body,
+html:root body.responsive_page,
+html:root body.chromeless,
+html:root body.headerOverride {
+  background-color: var(--smart-abyss) !important;
+  background-image:
+    radial-gradient(900px 460px at 22% -8%, rgba(var(--smart-glow-rgb), 0.26), transparent 66%),
+    linear-gradient(
+      180deg,
+      #0a0f3d 0,
+      #070a30 420px,
+      #02041e 1200px,
+      var(--smart-bg-deep) 2600px
+    ) !important;
+  background-repeat: no-repeat !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root body a {
+  color: var(--smart-rim);
+}
+
+html:root body a:hover {
+  color: #ffffff;
+}
+
+/* ============================================================================
+   2. PAGE CHROME
+   ============================================================================ */
+
+html:root body [role="navigation"] {
+  background: rgba(6, 9, 38, 0.92) !important;
+  border-bottom: 1px solid var(--smart-line) !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  html:root body [role="navigation"] {
+    backdrop-filter: blur(14px) saturate(115%);
+  }
+}
+
+html:root body [role="navigation"] a,
+html:root body [role="navigation"] button {
+  color: var(--smart-ink-soft) !important;
+}
+
+/* Store shelves keep Steam's composition; only their containers get a surface. */
+html:root body [id^="module_"] {
+  border-radius: var(--smart-radius) !important;
+}
+
+html:root body .game_hover_box,
+html:root body [class*="hover_box"] {
+  background: var(--smart-surface-solid) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius) !important;
+  box-shadow: var(--smart-shadow) !important;
+}
+
+html:root body #footer,
+html:root body .responsive_page_footer,
+html:root body .footer_content {
+  background: rgba(2, 4, 26, 0.9) !important;
+  border-top: 1px solid var(--smart-line) !important;
+  color: var(--smart-ink-muted) !important;
+}
+
+html:root body #footerText {
+  color: var(--smart-ink-muted) !important;
+}
+
+/* ============================================================================
+   3. COMMUNITY: PROFILE AND APP HUB
+   ============================================================================ */
+
+html:root body .profile_page,
+html:root body .profile_content,
+html:root body .profile_header,
+html:root body .profile_header_content,
+html:root body .profile_customization,
+html:root body .profile_summary,
+html:root body .profile_rightcol,
+html:root body .profile_leftcol,
+html:root body .profile_item_links,
+html:root body .game_page_background,
+html:root body .game_page_background_image,
+html:root body .apphub_HomeHeaderContent,
+html:root body .apphub_content {
+  background-color: transparent !important;
+}
+
+/* Panels are glass, identical to the library's, so the two families read as one
+   interface. Text-bearing panels use the deeper field; see the contrast note. */
+html:root body .apphub_Card,
+html:root body .apphub_sectionTabs,
+html:root body .apphub_AppName,
+html:root body .apphub_CardContentMain,
+html:root body .workshopBrowseItems {
+  background-color: transparent !important;
+}
+
+html:root body .apphub_Card {
+  background: var(--smart-surface) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius) !important;
+}
+
+html:root body .apphub_Card:hover {
+  border-color: rgba(var(--smart-glow-rgb), 0.55) !important;
+  box-shadow: 0 14px 30px -18px rgba(var(--smart-glow-deep-rgb), 0.9) !important;
+}
+
+html:root body .apphub_CardContentType,
+html:root body .apphub_CardContentAuthorName,
+html:root body .apphub_CardContentNewsDate,
+html:root body .apphub_CardContentGuideDesc,
+html:root body .apphub_Card .hours,
+html:root body .apphub_Card .subtitle {
+  color: var(--smart-ink-muted) !important;
+}
+
+html:root body .apphub_Card .title,
+html:root body .apphub_AppName {
+  color: var(--smart-ink) !important;
+}
+
+/* The in-game "players now" figure stays Steam green: it is an affordance, and
+   recolouring it would break a learned cue. */
+html:root body .apphub_NumInApp {
+  color: #7cc53f !important;
+}
+
+html:root body .apphub_StorePrice {
+  color: var(--smart-ink) !important;
+}
+
+html:root body .apphub_Stats,
+html:root body .apphub_Feature,
+html:root body .apphub_OtherSiteInfo {
+  color: var(--smart-ink-soft) !important;
+}
+
+/* ============================================================================
+   4. LEGACY COMMUNITY SURFACES
+   The workshop landing page and its relatives ship without `.responsive_page`
+   and with their own slate slabs. They are themed here so the blue field is not
+   interrupted by islands of unthemed Steam.
+   ============================================================================ */
+
+html:root body .browseApps,
+html:root body .primary_panel {
+  background: var(--smart-surface) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius) !important;
+}
+
+html:root body .browseAppsTitleContainer {
+  background: rgba(15, 20, 66, 0.9) !important;
+  border-bottom: 1px solid var(--smart-line) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root body .workshopAppsSortTitle,
+html:root body .appNumItems,
+html:root body .rightSectionTopTitle,
+html:root body .pagebtn.disabled,
+html:root body .mainSectionHeader {
+  color: var(--smart-ink-muted) !important;
+}
+
+html:root body .primary_panel,
+html:root body .primary_panel p,
+html:root body .primary_panel li,
+html:root body .primary_panel .bb_paragraph {
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root body .workshop_apps_paging {
+  color: var(--smart-ink-muted) !important;
+}
+
+html:root body .workshop_apps_paging_pagelink {
+  color: var(--smart-ink-soft) !important;
+}
+
+/* Steam paints the current page number black on a dark chip; this makes the
+   selected page a frost chip, so it is legible and not colour-only. */
+html:root body .workshop_apps_paging_pagelink.active {
+  background: var(--smart-frost) !important;
+  color: #1a1f5c !important;
+  font-weight: 700 !important;
+  border-radius: 6px !important;
+  padding: 0 7px !important;
+}
+
+/* ============================================================================
+   5. TEXT THAT STEAM SHIPS UNREADABLE ON A DARK FIELD
+   Only measured offenders; no wildcards, because a wildcard here also recolours
+   Steam's green in-game labels and white status text.
+   ============================================================================ */
+
+html:root body .workshopItemTitle,
+html:root body .workshopItemAuthorName,
+html:root body .ugc,
+html:root body .commentthread_comment_text,
+html:root body .commentthread_comment_author a {
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root body .generic_kv_table td,
+html:root body .detailsStatLeft,
+html:root body .detailsStatRight {
+  color: var(--smart-ink-muted) !important;
+}
+
+/* Focus ring, identical language to the client. */
+html:root body :focus-visible {
+  outline: 2px solid rgba(207, 201, 255, 0.95) !important;
+  outline-offset: 2px !important;
+}

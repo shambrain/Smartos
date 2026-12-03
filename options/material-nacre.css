@@ -1,0 +1,36 @@
+/* Material: Nacre - mother-of-pearl interference.
+   Two fixed-size spectral lobes at the top edge over a uniform palette tint. The
+   lobes are fixed in pixels on purpose: a percentage-sized iridescence stretches
+   down a tall shelf and turns the whole panel bright. The iridescent hues are the
+   material's signature; the base follows the active palette. */
+:root:root {
+  --smart-glass-bg:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.13) 0,
+      rgba(255, 255, 255, 0) 90px),
+    radial-gradient(900px 190px at 18% 0%,
+      rgba(120, 255, 236, 0.20), transparent 72%),
+    radial-gradient(700px 170px at 86% 0%,
+      rgba(255, 150, 235, 0.14), transparent 72%),
+    rgba(var(--smart-tint-deep-rgb), 0.82);
+
+  --smart-glass-filter: blur(15px) saturate(160%) hue-rotate(-4deg);
+  --smart-glass-rim: rgba(196, 255, 246, 0.34);
+  --smart-glass-sheen: rgba(255, 255, 255, 0.34);
+  --smart-glass-glow: 0 0 30px -13px rgba(120, 255, 236, 0.5);
+
+  --smart-frame-bg:
+    linear-gradient(112deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(150, 255, 240, 0.10) 34%,
+      rgba(255, 190, 245, 0.09) 58%,
+      rgba(255, 255, 255, 0.02) 100%),
+    linear-gradient(180deg,
+      rgba(var(--smart-tint-rgb), 0.42) 0%,
+      rgba(8, 13, 30, 0.86) 100%);
+
+  --smart-control-hover: radial-gradient(circle at 50% 50%,
+      rgba(196, 255, 246, 0.5) 0%,
+      rgba(140, 160, 255, 0.22) 64%,
+      rgba(140, 160, 255, 0) 72%);
+}

@@ -1,0 +1,8 @@
+# Original Wallpaper Engine source: study material only, never redistributed.
+_source/
+
+# Build debris
+*.zip
+*.log
+*.bak
+config.json.bak-*

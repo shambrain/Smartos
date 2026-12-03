@@ -1,0 +1,930 @@
+/* ============================================================================
+   SMARTOS - main Steam shell, library, menus, dialogs
+   ----------------------------------------------------------------------------
+   Every selector here was observed in this Steam client during the Harmony+ live
+   audit; none is taken from memory. Declarations, materials and artwork are
+   original to this theme. Hashed Steam classes are avoided on purpose.
+
+   Cascade note: `!important` appears only where Steam's own rule sets the same
+   property at a specificity a plain selector cannot beat, and only on colour,
+   background, border and shadow - never on layout of interactive parts.
+   ============================================================================ */
+
+/* ============================================================================
+   0. TYPE - Tektur, bundled locally
+   ----------------------------------------------------------------------------
+   Tektur (SIL OFL 1.1, `assets/fonts/OFL-Tektur.txt`) is a variable display
+   face with wide, slightly squared letterforms; it carries the theme's labels
+   and headings without touching the body copy. Only the latin subset ships, so
+   non-latin text falls back to Steam's own stack exactly as before. No remote
+   font service is contacted.
+   ============================================================================ */
+
+@font-face {
+  font-family: "Tektur";
+  src: url("assets/fonts/Tektur-latin-var.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html:root :is(.RootMenuBar .MenuWrapper,
+              .SuperNavBar .MenuButton,
+              .SectionTitle,
+              .SectionName,
+              .LibraryHome .ShowcaseHeader,
+              .LibraryHome .SectionHeader,
+              .HeaderPageControls .Name,
+              .MenuHeader,
+              .CollapseIconParent,
+              .smart-eyebrow) {
+  font-family: var(--smart-font-display) !important;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* Section headings get the display face and a luminous index mark. The mark is
+   a background layer, not a pseudo-element: `.ShowcaseHeader` is React-managed
+   and wraps an interactive collection dropdown, so its display and padding must
+   not change. `.SectionHeader` is kept as a fallback for older Steam builds;
+   the live client uses `.ShowcaseHeader` (measured 2026-11-19). */
+html:root .LibraryHome :is(.ShowcaseHeader, .SectionHeader) {
+  background-image: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.9),
+      rgba(var(--smart-glow-rgb), 0.55));
+  background-size: 3px 14px;
+  background-position: 0 50%;
+  background-repeat: no-repeat;
+  /* Density knob. Margin only: display and padding stay Steam's, because this
+     element wraps the interactive collection dropdown. */
+  margin-bottom: var(--smart-section-gap) !important;
+}
+
+/* ============================================================================
+   1. DEPTH FIELD - one static material background
+   ----------------------------------------------------------------------------
+   There is no canvas and no animated art layer. An earlier build injected a
+   WebGL 2 scene behind Steam's UI; it was the most expensive thing the theme
+   did and is exactly the kind of layer that shows up as stutter while
+   scrolling. What remains is one static multi-stop background, painted once,
+   with no filter, no animation and no JavaScript.
+
+   The field is painted on the real DesktopUI element; the Library clears
+   Steam's own opaque page gradients so the field is visible. Nothing is
+   positioned or moved; only background paint changes.
+   ============================================================================ */
+
+html:root body.DesktopUI {
+  background-color: var(--smart-bg-deep) !important;
+  background-image:
+    radial-gradient(1100px 620px at 50% -14%, rgba(var(--smart-glow-rgb), 0.20), transparent 66%),
+    radial-gradient(900px 540px at 6% 2%, rgba(var(--smart-tint-rgb), 0.28), transparent 62%),
+    radial-gradient(1300px 900px at 94% 104%, rgba(var(--smart-glow-deep-rgb), 0.18), transparent 62%),
+    linear-gradient(180deg,
+      var(--smart-bg-mid) 0%,
+      var(--smart-bg-deep) 56%,
+      var(--smart-bg-deep) 100%);
+  background-repeat: no-repeat !important;
+  color: var(--smart-ink);
+}
+
+/* The library sheet sits on the field rather than in a box. Steam paints its
+   own opaque page gradients on this element and on the frames around it, which
+   would cover the field completely; each of those has to be cleared. Stable
+   Steam class tokens are matched by attribute, never by the generated hash in
+   front of them. */
+html:root body.DesktopUI .LibraryHome {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html:root body.DesktopUI [class*="UpdatesContainer"] {
+  background-image: none !important;
+}
+
+/* The frame that wraps the library pages carries the same grey gradient.
+   `.PlayBar` also wears a `Container` class, so it is excluded here - otherwise
+   this clear-out wins on specificity and erases the play bar's glass fill. */
+html:root body.DesktopUI .LibraryHome > div,
+html:root body.DesktopUI [class*="AppDetailsMain"] > [class*="Container"]:not(.PlayBar) {
+  background-image: none !important;
+}
+
+/* ============================================================================
+   2. SHELL CHROME - window frame, menu strip, supernav, account
+   ----------------------------------------------------------------------------
+   Steam draws its own window chrome inside this CEF view: the strip above the
+   navigation is real DOM (`.TitleBar`, `.DragArea`, `.WindowControls`), not a
+   native caption. Styling it changes the actual window frame instead of painting
+   a fake one, and drag, double-click-to-maximise, snap and every window button
+   keep working because only paint properties are touched.
+
+   Native Windows materials are not available here, and this theme does not claim
+   them: on Windows 10 22H2 `DwmGetWindowAttribute(DWMWA_SYSTEMBACKDROP_TYPE)`
+   returns E_INVALIDARG, and `ACCENT_ENABLE_ACRYLICBLURBEHIND` on the live window
+   changes zero pixels because Steam's CEF surface is opaque. The glass below is
+   CSS translucency; the measurement is recorded in `docs/AUDIT_REPORT.md`.
+   ============================================================================ */
+
+/* One continuous band: the title strip and the navigation share a single
+   gradient, so the frame reads as the surface of the water rather than as a grey
+   toolbar stacked on a blue one. */
+html:root .TopBar {
+  background-color: transparent !important;
+  background-image: var(--smart-frame-bg) !important;
+  box-shadow:
+    inset 0 1px 0 var(--smart-glass-sheen),
+    inset 0 -1px 0 rgba(var(--smart-glow-rgb), 0.55),
+    var(--smart-glass-glow),
+    0 12px 30px -24px rgba(0, 2, 20, 0.95) !important;
+}
+
+/* The strips inside the band stay transparent; only their text and hit targets
+   remain, so no box edge cuts the gradient. */
+html:root .TitleBar,
+html:root .SuperNavBar,
+html:root .SuperNav,
+html:root .DragArea,
+html:root .TitleBarControls {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* A 12 px strip between the band and the page content still carried Steam's
+   #171d25 grey, so the band appeared to have a grey seam under it. */
+html:root .URLBarReplacement {
+  background: transparent !important;
+}
+
+/* A hairline separates the menu trigger from the drag area, and nothing else. */
+html:root .RootMenuBar {
+  background: transparent !important;
+  border: 0 !important;
+  border-right: 1px solid var(--smart-line) !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+/* Steam paints the menu labels in rgb(139,146,154), which was only just legible
+   on the old dark band and falls under 4.5:1 once the Aero specular layer
+   brightens it. The labels take the frame ink; the hit area is unchanged. */
+html:root .RootMenuBar :is(.MenuWrapper, .MenuWrapper *) {
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .RootMenuBar .MenuWrapper:hover {
+  background: rgba(var(--smart-glow-rgb), 0.28) !important;
+}
+
+html:root .RootMenuBar .MenuWrapper:hover,
+html:root .RootMenuBar .MenuWrapper:hover * {
+  color: #ffffff !important;
+}
+
+html:root .SuperNavMenu .MenuButton {
+  color: var(--smart-pale-mist) !important;
+  background: transparent !important;
+  border-radius: var(--smart-radius-pill) !important;
+  /* The row height is a `Density` knob. Inline padding is Steam's and stays. */
+  padding-top: var(--smart-nav-pad-y) !important;
+  padding-bottom: var(--smart-nav-pad-y) !important;
+  transition: color var(--smart-transition), background-color var(--smart-transition);
+}
+
+html:root .SuperNavMenu .MenuButton:hover {
+  color: var(--smart-ink) !important;
+  background: rgba(var(--smart-glow-rgb), 0.18) !important;
+}
+
+/* Selected navigation: a small luminous marker plus a filled pill, so the
+   current section is identifiable without relying on the glow colour. */
+html:root .SuperNavMenu.Selected .MenuButton,
+html:root .MenuWrapper.Selected .MenuButton {
+  color: #ffffff !important;
+  background: linear-gradient(180deg, rgba(var(--smart-glow-rgb), 0.55), rgba(var(--smart-tint-rgb), 0.55)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(245, 245, 247, 0.22),
+    0 0 0 1px rgba(var(--smart-glow-rgb), calc(var(--smart-edge-alpha) * 0.6)) !important;
+}
+
+html:root .SuperNavMenu.Selected .MenuButton::after,
+html:root .MenuWrapper.Selected .MenuButton::after {
+  background: var(--smart-rim) !important;
+}
+
+/* The Steam glyph keeps its own mark. An earlier build swapped it for jellyfish
+   artwork and then for a luminous orb; both covered the wordmark because the
+   button background sits behind the logo *and* the "Steam" label. The button is
+   left transparent so the real logo and text stay legible, and only the hover
+   paint belongs to the theme. */
+html:root .SteamButton {
+  background: transparent !important;
+  border-radius: var(--smart-radius-pill) !important;
+}
+
+html:root .SteamButton:hover {
+  background: rgba(var(--smart-glow-rgb), 0.22) !important;
+}
+
+/* The account block sits in the frame, so it takes the frame's ink and a capsule
+   of its own. Padding is vertical + inline only; the avatar and menu hit area are
+   untouched. */
+html:root .AccountMenu {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--smart-glass-rim) !important;
+  border-radius: var(--smart-radius-pill) !important;
+  padding: 2px 10px !important;
+  margin-right: 8px !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .WalletBalance {
+  color: var(--smart-ink-soft) !important;
+}
+
+/* Window buttons: the real 32 x 32 targets, grouped in one capsule. Only the
+   container and the hover paint change; every button keeps its glyph, order and
+   hit behaviour, and nothing is hidden or repositioned. */
+html:root .WindowControls {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--smart-glass-rim) !important;
+  border-radius: var(--smart-radius-pill) !important;
+  padding: 2px 6px !important;
+  margin-right: 8px !important;
+}
+
+/* Window buttons: the real 32 x 32 targets, with their real hit behaviour. The
+   glyphs are drawn with `stroke`, so stroke and colour are both set. */
+html:root .WindowControls .windowControlButton {
+  background: transparent !important;
+  transition: background-color var(--smart-transition);
+}
+
+html:root .WindowControls .windowControlButton svg * {
+  stroke: var(--smart-ink-soft) !important;
+}
+
+html:root .WindowControls .windowControlButton:hover {
+  background: var(--smart-control-hover) !important;
+}
+
+html:root .WindowControls .windowControlButton:hover svg * {
+  stroke: #ffffff !important;
+}
+
+/* Close keeps a warm, high-contrast destructive cue; it is the one place the
+   palette steps outside violet on purpose, because that cue is learned. */
+html:root .WindowControls .closeButton:hover {
+  background: #a3313f !important;
+}
+
+/* Steam paints a cyan-to-blue wash behind the window buttons. It belongs to no
+   palette here, so it becomes a violet sheen rather than disappearing (removing
+   it would lose the hover hint entirely). */
+html:root .title-area-highlight {
+  background: linear-gradient(to right,
+    rgba(var(--smart-glow-rgb), 0) 0%,
+    rgba(var(--smart-glow-rgb), 0.34) 100%) !important;
+}
+
+/* Announcements is Steam-blue and unread notifications is olive-green. Both
+   carry information, so they keep distinct states - active and new stay brighter
+   and ringed - but they stop importing two foreign hues. */
+html:root :is(.AnnouncementsButton, .NotificationsButton) {
+  background: rgba(var(--smart-glow-rgb), 0.26) !important;
+  box-shadow: inset 0 0 0 1px var(--smart-glass-rim) !important;
+  color: #ffffff !important;
+}
+
+html:root .AnnouncementsButton.Active {
+  background: linear-gradient(180deg, var(--smart-accent-hi), var(--smart-accent)) !important;
+}
+
+html:root .NotificationsButton.HasNew {
+  background: linear-gradient(180deg, rgba(var(--smart-glow-rgb), 0.62), rgba(var(--smart-glow-deep-rgb), 0.72)) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(207, 201, 255, 0.6),
+    0 0 14px -4px rgba(var(--smart-glow-rgb), 0.75) !important;
+}
+
+/* The opposite edge of the frame. Instead of a full-width slab, the bar is an
+   inset capsule inside Steam's own 51 px strip: the strip keeps its layout role
+   (so nothing is covered and no content is pushed under it) and only the bar
+   itself floats. This is the most visible arrangement change in the theme. */
+html:root .BottomBarContainer {
+  background: transparent !important;
+  padding: 0 14px 10px !important;
+}
+
+html:root .BottomBar {
+  background: var(--smart-glass-bg) !important;
+  border: 1px solid var(--smart-glass-rim) !important;
+  border-radius: 14px !important;
+  padding: 0 14px !important;
+  box-shadow:
+    inset 0 1px 0 var(--smart-glass-sheen),
+    var(--smart-glass-glow),
+    0 16px 34px -20px rgba(0, 2, 10, 0.95) !important;
+  color: var(--smart-ink-soft) !important;
+  -webkit-backdrop-filter: var(--smart-glass-filter);
+  backdrop-filter: var(--smart-glass-filter);
+}
+
+html:root .BottomBar :is(.AddGameButton, .Text, .Button) {
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .BottomBar :is(.AddGameButton, .Text, .Button):hover {
+  color: #ffffff !important;
+}
+
+html:root .BottomBar .Icon,
+html:root .BottomBar .Icon svg * {
+  color: var(--smart-ink-muted) !important;
+  fill: var(--smart-ink-muted) !important;
+}
+
+/* ============================================================================
+   3. SIDEBAR - game list and search
+   ============================================================================ */
+
+html:root .LeftListSizableContainer {
+  background: rgba(2, 4, 26, 0.4) !important;
+  border-right: 1px solid var(--smart-line) !important;
+}
+
+/* The list column is the theme's depth gauge: a 1 px luminous rail with faint
+   ticks every 28 px, visible in the gaps between rows. Paint only - no row is
+   moved and no hit target changes. */
+html:root .GameListHomeAndSearch {
+  background-color: rgba(2, 4, 26, 0.4) !important;
+  background-image:
+    linear-gradient(90deg, rgba(var(--smart-glow-rgb), 0.34) 0 1px, transparent 1px),
+    repeating-linear-gradient(180deg, rgba(207, 201, 255, 0.14) 0 1px, transparent 1px 28px) !important;
+  background-position: 0 0, 6px 0 !important;
+  background-size: 100% 100%, 6px 100% !important;
+  background-repeat: no-repeat, repeat-y !important;
+  border-right: 1px solid var(--smart-line) !important;
+}
+
+html:root .SearchBar,
+html:root .SearchInput {
+  background: var(--smart-surface-sunken) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius-sm) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .SearchInput::placeholder {
+  color: var(--smart-ink-faint) !important;
+}
+
+html:root .GameListEntryContainer {
+  color: var(--smart-ink-soft) !important;
+  /* Density knob: row height, not row width. The click target still fills the
+     whole row because only block padding changes. */
+  padding-top: var(--smart-row-pad-y) !important;
+  padding-bottom: var(--smart-row-pad-y) !important;
+}
+
+html:root .GameListEntryContainer:hover {
+  background: rgba(var(--smart-glow-rgb), 0.16) !important;
+  color: var(--smart-ink) !important;
+  box-shadow: inset 2px 0 0 rgba(var(--smart-glow-rgb), 0.55);
+}
+
+/* Selected entry: filled row plus a 2 px light bar, never colour alone. */
+html:root .GameListEntryContainer.Selected,
+html:root .GameListEntryContainer[aria-selected="true"] {
+  background: linear-gradient(90deg, rgba(var(--smart-glow-rgb), 0.42), rgba(var(--smart-tint-rgb), 0.22)) !important;
+  color: #ffffff !important;
+  box-shadow: inset 2px 0 0 var(--smart-rim) !important;
+}
+
+html:root .LibraryItemBox {
+  background: transparent !important;
+}
+
+html:root .SectionName,
+html:root .SectionTitle {
+  color: var(--smart-ink-muted) !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* The library's sort control is a `.DialogDropDown` button, not a native
+   <select>, so the shared field recipe never reached it and it rendered as a
+   white Steam pill on a dark shelf. Same field, same ink. */
+html:root .LibraryHome .DialogDropDown {
+  background: var(--smart-surface-sunken) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius-sm) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .LibraryHome .SortingDropDownLabel {
+  color: var(--smart-ink-muted) !important;
+}
+
+/* The sidebar groups games under a grey slab header; it becomes the water. */
+html:root .MenuHeader {
+  background: rgba(2, 4, 26, 0.55) !important;
+  border-bottom: 1px solid var(--smart-line) !important;
+  color: var(--smart-ink-muted) !important;
+}
+
+/* The game list sat on Steam's grey gradient slab (#2d333c → #24282f), which cut
+   the water off at a 368 px box. The container is a direct child of the list
+   shell, so the selector stays stable without using the generated hash. */
+html:root .LeftListSizableContainer > .Container {
+  background-image: none !important;
+}
+
+/* Date-group headers in the game list ("October (1/3)") painted a grey
+   gradient across the whole column. They become a quiet band of the water with
+   a single hairline, and the collapse arrow keeps its hit target. */
+html:root .CollapseIconParent {
+  background-image: linear-gradient(90deg,
+      rgba(var(--smart-glow-rgb), 0.22) 0%,
+      rgba(2, 4, 26, 0.45) 34%) !important;
+  background-color: rgba(2, 4, 26, 0.45) !important;
+  border-bottom: 1px solid var(--smart-line) !important;
+  border-left: 2px solid rgba(var(--smart-glow-rgb), 0.55) !important;
+  color: var(--smart-ink-muted) !important;
+}
+
+/* The two rows inside that slab still paint Steam's translucent grey box. Both
+   are identified by their own semantic child, so no generated hash is used. */
+html:root .Container:has(> .MenuHeader),
+html:root .Container:has(> .SearchInput) {
+  background-color: transparent !important;
+}
+
+/* The selected collection pill ("Home") was Steam grey; it becomes the same
+   luminous pill as the navigation, so selection reads identically in both bars. */
+html:root .Bar.Selected {
+  background: linear-gradient(180deg, rgba(var(--smart-glow-rgb), 0.5), rgba(var(--smart-tint-rgb), 0.5)) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(245, 245, 247, 0.18),
+    0 0 0 1px rgba(var(--smart-glow-rgb), 0.55) !important;
+}
+
+/* Filter chips were Steam blue (#09b9ff) outlines. They keep their shape and
+   their active state, but the stroke comes from the palette. */
+html:root .ViewFiltersBar .CheckboxWithImage svg * {
+  stroke: var(--smart-pale-mist) !important;
+}
+
+/* ============================================================================
+   4. LIBRARY HOME - shelves, cards, section headers
+   ============================================================================ */
+
+html:root .LibraryHome .SectionHeader,
+html:root .LibraryHome .TitleAndCount {
+  color: var(--smart-ink) !important;
+}
+
+html:root .LibraryHome .ItemCount,
+html:root .LibraryHome .Count {
+  color: var(--smart-ink-muted) !important;
+}
+
+html:root .HomeBox {
+  background: transparent !important;
+}
+
+/* Cards: a calm surface that only lifts when touched. The halo is local to the
+   card and short, so a shelf of twelve cards does not become a wall of light. */
+html:root .LibraryHome .BoxCarousel > * > * ,
+html:root .LibraryHome .PageableContainer > * > * {
+  transition: transform var(--smart-transition), box-shadow var(--smart-transition);
+}
+
+html:root .LibraryHome :is(.BoxCarousel, .PageableContainer) > * > *:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(var(--smart-glow-rgb), calc(var(--smart-edge-alpha) * 0.8)),
+    0 18px 34px -18px rgba(var(--smart-glow-deep-rgb), 0.8);
+}
+
+html:root .Showcase,
+html:root .ShowcaseOuter,
+html:root .PartnerEventRowCapsule {
+  background: var(--smart-glass-bg) !important;
+  border: 1px solid var(--smart-glass-rim) !important;
+  border-radius: var(--smart-radius) !important;
+  box-shadow:
+    inset 0 1px 0 var(--smart-glass-sheen),
+    var(--smart-glass-glow) !important;
+  -webkit-backdrop-filter: var(--smart-glass-filter);
+  backdrop-filter: var(--smart-glass-filter);
+}
+
+/* Density knob: the distance between shelves. Applied to the card, never to its
+   contents, so the artwork grid keeps Steam's own internal spacing. */
+html:root .LibraryHome .Showcase {
+  margin-bottom: var(--smart-shelf-gap) !important;
+}
+
+/* Steam nests a `.Showcase` inside a `.ShowcaseOuter` for some shelves. Both
+   would paint the same translucent material, doubling its alpha and turning a
+   tall shelf into a bright slab. The outer is the panel; the inner is content. */
+html:root .ShowcaseOuter > .Showcase {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html:root .AddShelfButton,
+html:root .AddShelf {
+  color: var(--smart-ink-muted) !important;
+  border: 1px dashed var(--smart-line-strong) !important;
+  border-radius: var(--smart-radius) !important;
+  background: transparent !important;
+}
+
+html:root .AddShelfButton:hover,
+html:root .AddShelf:hover {
+  color: var(--smart-ink) !important;
+  border-color: rgba(var(--smart-glow-rgb), 0.7) !important;
+  background: rgba(var(--smart-glow-rgb), 0.12) !important;
+}
+
+/* Recent-game footers and event date chips ship grey and cyan. Both sit on top
+   of artwork, so both get a solid palette fill rather than a transparent one:
+   the text contrast must not depend on which cover happens to be underneath. */
+html:root .RecentGameFooter {
+  background: rgba(2, 4, 26, 0.78) !important;
+  border-top: 1px solid var(--smart-line) !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .EventTimeSpan {
+  background: linear-gradient(180deg, var(--smart-accent-hi), var(--smart-accent)) !important;
+  color: #ffffff !important;
+  border-radius: var(--smart-radius-pill) !important;
+}
+
+/* "New to library" is Steam blue on every new cover; the badge keeps its
+   meaning and its position, in the palette's own accent. */
+html:root .AppPortraitBanner {
+  background: linear-gradient(180deg, var(--smart-accent-hi), var(--smart-accent)) !important;
+  color: #ffffff !important;
+}
+
+/* ============================================================================
+   5. GAME DETAILS
+   ============================================================================ */
+
+html:root .AppDetailsTransitionGroup,
+html:root .AppDetailsMain,
+html:root .AppDetailsOverlayTransitionGroup {
+  background: transparent !important;
+}
+
+/* The hero art stays Steam's; it is dimmed into the water rather than replaced,
+   so the game's own identity survives. */
+html:root .HeaderBackgroundImage {
+  filter: saturate(0.82) brightness(0.62) contrast(1.04);
+}
+
+html:root .HeaderBackgroundImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 2, 28, 0.35), rgba(0, 2, 28, 0.86) 82%),
+    radial-gradient(900px 420px at 22% 100%, rgba(var(--smart-glow-rgb), 0.28), transparent 70%);
+}
+
+html:root .GameDescription {
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .AppDetailsSection {
+  background: var(--smart-glass-bg) !important;
+  border: 1px solid var(--smart-glass-rim) !important;
+  border-radius: var(--smart-radius) !important;
+  box-shadow:
+    inset 0 1px 0 var(--smart-glass-sheen),
+    var(--smart-glass-glow) !important;
+  -webkit-backdrop-filter: var(--smart-glass-filter);
+  backdrop-filter: var(--smart-glass-filter);
+}
+
+html:root .AppDetailsSection :is(h1, h2, h3, .DialogLabelStrong) {
+  color: var(--smart-ink) !important;
+}
+
+/* ============================================================================
+   6. PLAY BAR
+   ============================================================================ */
+
+html:root .PlayBar {
+  background: var(--smart-glass-bg) !important;
+  border-top: 1px solid var(--smart-glass-rim) !important;
+  box-shadow:
+    inset 0 1px 0 var(--smart-glass-sheen),
+    var(--smart-glass-glow),
+    0 -18px 40px -30px rgba(0, 2, 20, 0.95) !important;
+  -webkit-backdrop-filter: var(--smart-glass-filter);
+  backdrop-filter: var(--smart-glass-filter);
+}
+
+html:root .PlayBar .PlayButtonContainer .PlayButton {
+  background: linear-gradient(180deg, var(--smart-accent-hi), var(--smart-accent)) !important;
+  color: var(--smart-accent-ink) !important;
+  border-radius: var(--smart-radius-pill) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(245, 245, 247, 0.28),
+    0 0 0 1px rgba(var(--smart-glow-rgb), calc(var(--smart-edge-alpha) * 0.9)),
+    0 8px 26px -12px rgba(var(--smart-glow-rgb), 0.9) !important;
+  transition: filter var(--smart-transition), box-shadow var(--smart-transition);
+}
+
+html:root .PlayBar .PlayButtonContainer .PlayButton:hover {
+  filter: brightness(1.12);
+}
+
+html:root .PlayBar .PlayButtonContainer .PlayButton:active {
+  filter: brightness(0.94);
+}
+
+html:root .PlayBarGameIcon {
+  border-radius: var(--smart-radius-sm) !important;
+  box-shadow: 0 0 0 1px var(--smart-line-strong) !important;
+}
+
+/* ============================================================================
+   7. MENUS, CONTEXT MENUS, TOOLTIPS
+   Menus are more opaque than their surroundings: they must be readable over
+   artwork without needing a scrim.
+   ============================================================================ */
+
+html:root .PopupMenu,
+html:root .PopupMenuBody,
+html:root .MenuPopupBody,
+html:root .ContextMenuPopupBody,
+html:root .contextMenu {
+  background: var(--smart-surface-solid) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius) !important;
+  box-shadow: var(--smart-shadow), inset 0 1px 0 rgba(245, 245, 247, 0.06) !important;
+}
+
+/* Steam's menu content wrapper paints #3d4450 over the panel above; measured
+   live on the Steam root menu. Clear the inner layer so the themed surface is
+   the one that renders. */
+html:root .contextMenuContents,
+html:root .menuContents {
+  background: transparent !important;
+}
+
+html:root .PopupMenuItem,
+html:root .contextMenuItem,
+html:root .MenuItem {
+  color: var(--smart-ink-soft) !important;
+  border-radius: var(--smart-radius-sm) !important;
+}
+
+html:root .PopupMenuItem:hover,
+html:root .contextMenuItem:hover,
+html:root .MenuItem:hover,
+html:root .PopupMenuItem:focus-visible {
+  background: rgba(var(--smart-glow-rgb), 0.34) !important;
+  color: #ffffff !important;
+}
+
+html:root .PopupMenuItem.Selected,
+html:root .contextMenuItem.Selected {
+  background: rgba(var(--smart-glow-rgb), 0.5) !important;
+  color: #ffffff !important;
+}
+
+html:root .ToolTip,
+html:root .Tooltip,
+html:root .TooltipContent,
+html:root .tooltip,
+html:root .tooltipContent {
+  background: var(--smart-surface-solid) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius-sm) !important;
+  color: var(--smart-ink-soft) !important;
+  box-shadow: var(--smart-shadow) !important;
+}
+
+/* --- Notifications menu ---------------------------------------------------
+   Steam paints the header button #3d4450, pinned rows #3d4450 and every card
+   #323640. All three are opaque slabs inside a themed panel; repaint them from
+   palette tokens and keep unread/pinned distinguishable by tint, not hue. */
+
+html:root .NotificationHeader {
+  border-bottom: 1px solid var(--smart-line) !important;
+}
+
+html:root .AllNotificationsButton {
+  background: var(--smart-surface-raised) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius-sm) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .AllNotificationsButton:hover {
+  background: rgba(var(--smart-glow-rgb), 0.3) !important;
+  border-color: rgba(var(--smart-glow-rgb), 0.6) !important;
+}
+
+html:root .NotificationsMenuEntriesContainer,
+html:root .NotificationMenuItem,
+html:root .SteamNotificationWrapper {
+  background: transparent !important;
+}
+
+html:root .StandardTemplateDesktop,
+html:root .PinnedTemplateDesktop {
+  background: rgba(var(--smart-tint-rgb), 0.30) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius-sm) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .PinnedTemplateDesktop {
+  background: rgba(var(--smart-glow-rgb), 0.16) !important;
+}
+
+html:root .StandardTemplateDesktop.Unread {
+  background: rgba(var(--smart-glow-rgb), 0.24) !important;
+  box-shadow: inset 2px 0 0 var(--smart-rim) !important;
+}
+
+html:root .NotificationMenuItem:hover .StandardTemplateDesktop {
+  background: rgba(var(--smart-glow-rgb), 0.30) !important;
+}
+
+/* ============================================================================
+   8. DIALOGS AND MODALS
+   ============================================================================ */
+
+html:root .ModalOverlayBackground,
+html:root .FullModalOverlay {
+  background: rgba(0, 2, 24, 0.72) !important;
+}
+
+html:root .ModalDialogPopup,
+html:root .ModalPosition_Content {
+  background: linear-gradient(180deg, rgba(15, 20, 66, 0.98), rgba(6, 9, 38, 0.99)) !important;
+  border: 1px solid var(--smart-line-strong) !important;
+  border-radius: var(--smart-radius) !important;
+  box-shadow:
+    var(--smart-shadow),
+    inset 0 1px 0 rgba(245, 245, 247, 0.08) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .DialogHeader,
+html:root .DialogSubHeader {
+  color: var(--smart-ink) !important;
+}
+
+html:root .DialogBodyText,
+html:root .DialogLabel,
+html:root .DialogLabelExplainer {
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .DialogLabelStrong {
+  color: var(--smart-ink) !important;
+}
+
+html:root .DialogButton {
+  background: var(--smart-surface-raised) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius-sm) !important;
+  color: var(--smart-ink) !important;
+  transition: background-color var(--smart-transition), border-color var(--smart-transition);
+}
+
+html:root .DialogButton:hover {
+  background: rgba(var(--smart-glow-rgb), 0.3) !important;
+  border-color: rgba(var(--smart-glow-rgb), 0.6) !important;
+}
+
+html:root .DialogButton.Primary {
+  background: linear-gradient(180deg, var(--smart-accent-hi), var(--smart-accent)) !important;
+  border-color: rgba(245, 245, 247, 0.16) !important;
+  color: #ffffff !important;
+}
+
+html:root .DialogProgressBar_ProgressBarContainer,
+html:root .DialogProgressBar_ProgressBar {
+  border-radius: var(--smart-radius-pill) !important;
+}
+
+html:root .DialogProgressBar_ProgressBar {
+  background: linear-gradient(90deg, var(--smart-accent-deep), var(--smart-accent-hi)) !important;
+}
+
+html:root .DialogToggleField_Control,
+html:root .DialogCheckbox_Container {
+  border-radius: var(--smart-radius-sm) !important;
+}
+
+/* --- Settings window ------------------------------------------------------
+   The settings window is its own CEF surface (body.DesktopUI), so the depth
+   field is behind it. Steam paints an opaque page list (#2a2d34) and content
+   (#171d25) over that field, plus a grey radial wash. Clear the washes and let
+   the same water and palette tokens the rest of the client uses carry it. */
+
+html:root .PagedSettingsDialog_PageListColumn {
+  background: rgba(var(--smart-tint-rgb), 0.22) !important;
+  border-right: 1px solid var(--smart-line) !important;
+}
+
+html:root .PagedSettingsDialog_Title {
+  color: var(--smart-ink) !important;
+}
+
+html:root .PagedSettingsDialog_PageListItem {
+  color: var(--smart-ink-soft) !important;
+  border-radius: var(--smart-radius-sm) !important;
+}
+
+html:root .PagedSettingsDialog_PageListItem:hover {
+  background: rgba(var(--smart-glow-rgb), 0.16) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .PagedSettingsDialog_PageListItem.Active {
+  background: rgba(var(--smart-glow-rgb), 0.28) !important;
+  color: var(--smart-ink) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--smart-rim-rgb), 0.25) !important;
+}
+
+html:root .SettingsTitleBar {
+  color: var(--smart-ink-muted) !important;
+  border-bottom: 1px solid var(--smart-line) !important;
+}
+
+html:root .PagedSettingsDialog .DialogContent {
+  background: transparent !important;
+}
+
+html:root .PagedSettingsDialog .DialogContentTransition {
+  background: none !important;
+}
+
+/* ============================================================================
+   9. DOWNLOADS
+   ============================================================================ */
+
+html:root .DownloadsPage,
+html:root .DownloadsContainer,
+html:root .DownloadQueue,
+html:root .Queue {
+  background: transparent !important;
+}
+
+html:root .DownloadItem {
+  background: var(--smart-surface) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius) !important;
+}
+
+html:root .DownloadItemName,
+html:root .DownloadStatus {
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .DownloadProgressBar,
+html:root .DownloadProgressBarContainer {
+  border-radius: var(--smart-radius-pill) !important;
+  background: rgba(2, 4, 26, 0.6) !important;
+}
+
+html:root .DownloadProgressBar_ProgressBar {
+  background: linear-gradient(90deg, var(--smart-accent-deep), var(--smart-accent-hi)) !important;
+  border-radius: var(--smart-radius-pill) !important;
+}
+
+/* ============================================================================
+   10. NOTIFICATIONS
+   ============================================================================ */
+
+html:root .NotificationToast,
+html:root .notificationToast {
+  background: var(--smart-surface-solid) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-left: 2px solid rgba(var(--smart-glow-rgb), 0.9) !important;
+  border-radius: var(--smart-radius) !important;
+  box-shadow: var(--smart-shadow) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .toastContent,
+html:root .notificationGeneralHeader,
+html:root .notificationsChannelHeader {
+  color: var(--smart-ink-soft) !important;
+}

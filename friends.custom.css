@@ -1,0 +1,410 @@
+/* ============================================================================
+   SMARTOS - friends list, chat and detached chat windows
+   ----------------------------------------------------------------------------
+   These windows are cramped and utilitarian: the treatment is thinner than the
+   library. A quieter water, denser type, one accent for unread and presence.
+   Selectors verified in this client during the Harmony+ live audit.
+   ============================================================================ */
+
+/* ============================================================================
+   1. WINDOW
+   ============================================================================ */
+
+html:root .friendsui-container,
+html:root .client_chat_frame,
+html:root .popup_chat_frame {
+  background-color: var(--smart-abyss) !important;
+  background-image:
+    radial-gradient(600px 320px at 50% -18%, rgba(var(--smart-glow-rgb), 0.22), transparent 68%),
+    linear-gradient(180deg, var(--smart-bg-mid), var(--smart-bg-deep) 62%) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .titleBarContainer,
+html:root .chatTitleBar,
+html:root .TitleBar {
+  background: rgba(6, 9, 38, 0.94) !important;
+  border-bottom: 1px solid var(--smart-line) !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .title-area,
+html:root .title-area-highlight {
+  background: transparent !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .closeButton:hover {
+  background: rgba(var(--smart-glow-rgb), 0.35) !important;
+}
+
+/* ============================================================================
+   2. FRIENDS LIST
+   ============================================================================ */
+
+html:root .friendListHeaderContainer,
+html:root .friendlistHeaderContainer {
+  background: transparent !important;
+  border-bottom: 1px solid var(--smart-line) !important;
+}
+
+/* Steam paints the list area with an opaque charcoal radial gradient !important,
+   which hid the window water this sheet paints on .popup_chat_frame. Clear it so
+   the quieter water is what the list actually sits on. */
+html:root .friendlistListContainer {
+  background: transparent !important;
+}
+
+/* Steam's section tabs and group headers are a grey #434953 slab. On it the
+   11 px label measured ~3.3:1. Repaint the band from palette tokens, where the
+   same ink clears 4.5:1, and keep the active tab distinguishable without hue. */
+html:root .friendTab,
+html:root .friendsListSectionTitle,
+html:root .chatSectionTitle,
+html:root .groupChatSectionTitle {
+  background: rgba(var(--smart-tint-rgb), 0.35) !important;
+  border-bottom: 1px solid var(--smart-line) !important;
+  color: var(--smart-ink-muted) !important;
+}
+
+html:root .friendTab .tabLabel {
+  color: inherit !important;
+}
+
+html:root .friendTab.activeTab {
+  background: rgba(var(--smart-glow-rgb), 0.28) !important;
+  box-shadow: inset 0 -2px 0 var(--smart-rim) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .friendsListSectionTitle,
+html:root .friendsListSectionTitle,
+html:root .chatSectionTitle,
+html:root .groupChatSectionTitle {
+  color: var(--smart-ink-muted) !important;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+html:root .friendGroup,
+html:root .gameGroupContainer {
+  background: transparent !important;
+}
+
+html:root .friend {
+  border-radius: var(--smart-radius-sm) !important;
+  transition: background-color var(--smart-transition);
+}
+
+html:root .friend:hover {
+  background: rgba(var(--smart-glow-rgb), 0.16) !important;
+}
+
+/* Selected or active friend: a filled row plus a left light bar, so the state
+   survives without colour. */
+html:root .friend.selected,
+html:root .friend:is(.active, .Active) {
+  background: linear-gradient(90deg, rgba(var(--smart-glow-rgb), 0.4), rgba(var(--smart-tint-rgb), 0.18)) !important;
+  box-shadow: inset 2px 0 0 var(--smart-rim) !important;
+}
+
+html:root .personaName,
+html:root .playerName,
+html:root .name {
+  color: var(--smart-ink) !important;
+}
+
+/* Offline names stay legible - 6.9:1, not Steam's near-invisible grey. */
+html:root .friend.offline .personaName,
+html:root .friend.offline .name,
+html:root .offline {
+  color: var(--smart-ink-muted) !important;
+}
+
+html:root .richPresenceLabel,
+html:root .gameName {
+  color: var(--smart-ink-muted) !important;
+}
+
+html:root .avatarStatus {
+  border-radius: var(--smart-radius-pill) !important;
+  box-shadow: 0 0 0 1px rgba(2, 4, 26, 0.85) !important;
+}
+
+html:root .friendRequestButton {
+  background: rgba(var(--smart-glow-rgb), 0.3) !important;
+  border: 1px solid var(--smart-line-strong) !important;
+  border-radius: var(--smart-radius-sm) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .requestsNumber,
+html:root .chatTextarea {
+  color: var(--smart-ink) !important;
+}
+
+html:root .friendListInsetShadowTop,
+html:root .friendListInsetShadowBottom {
+  background: linear-gradient(180deg, rgba(0, 2, 28, 0.85), transparent) !important;
+}
+
+html:root .friendListInsetShadowBottom {
+  background: linear-gradient(0deg, rgba(0, 2, 28, 0.85), transparent) !important;
+}
+
+html:root .friendListFooter {
+  background: rgba(6, 9, 38, 0.9) !important;
+  border-top: 1px solid var(--smart-line) !important;
+}
+
+/* ============================================================================
+   3. CHAT
+   ============================================================================ */
+
+html:root .chatHistory,
+html:root .chatHistoryScroll,
+html:root .chatHistoryAndMembers,
+html:root .chatRoomGroup_WindowContent,
+html:root .chatRoomGroupDialog_history {
+  background: transparent !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+/* Steam paints the dialog body and dialog stack with opaque charcoal radial
+   gradients, which covered the window water. Clear the two painters only; the
+   root .popup_chat_frame supplies the paint. */
+html:root .chatWindow,
+html:root .chatDialogs {
+  background: transparent !important;
+}
+
+/* Every incoming block gets a faint surface so long histories keep structure. */
+html:root .msg {
+  border-radius: var(--smart-radius-sm) !important;
+}
+
+html:root .msgText,
+html:root .MessageText,
+html:root .message .msgText {
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .chatTimestamp,
+html:root .timestamp,
+html:root .FriendChatTimeStamp,
+html:root .timeDivision {
+  color: var(--smart-ink-faint) !important;
+  letter-spacing: 0.04em;
+}
+
+html:root .timeDivision {
+  border-top: 1px solid var(--smart-line) !important;
+}
+
+html:root .ChatMessageOpenGraph,
+html:root .ChatMessageInvite,
+html:root .ChatMessageTradeOffer,
+html:root .chatInvite,
+html:root .ChatMessageEntryVoice {
+  background: var(--smart-surface) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius) !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .ChatMessageOpenGraph_Body {
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .ChatMessageDeleted,
+html:root .deleted {
+  color: var(--smart-ink-faint) !important;
+  font-style: italic;
+}
+
+html:root .ChatMessageReaction,
+html:root .reaction {
+  background: rgba(var(--smart-glow-rgb), 0.22) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius-pill) !important;
+}
+
+html:root .ChatMessageReaction.Reacted,
+html:root .reaction.Reacted,
+html:root .reactionButton:hover {
+  background: rgba(var(--smart-glow-rgb), 0.45) !important;
+  border-color: rgba(207, 201, 255, 0.5) !important;
+}
+
+html:root .LoadingOlderMessages {
+  color: var(--smart-ink-muted) !important;
+}
+
+/* Composer */
+html:root .chatEntry {
+  background: rgba(6, 9, 38, 0.86) !important;
+  border-top: 1px solid var(--smart-line) !important;
+}
+
+html:root .chatTextarea {
+  background: var(--smart-surface-sunken) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius-sm) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .chatTextarea:focus {
+  border-color: rgba(var(--smart-glow-rgb), 0.7) !important;
+  box-shadow: 0 0 0 1px rgba(var(--smart-glow-rgb), 0.45) !important;
+}
+
+html:root .chatSubmitButton,
+html:root .chatEntryActionsGroup button {
+  background: linear-gradient(180deg, var(--smart-accent-hi), var(--smart-accent)) !important;
+  color: #ffffff !important;
+  border-radius: var(--smart-radius-sm) !important;
+}
+
+/* The icons are painted by an SVG fill (measured #898989), not by `color`, so
+   the buttons above read as grey-on-accent at ~2.6:1 until the fill is set. */
+html:root .chatSubmitButton svg,
+html:root .chatSubmitButton svg path,
+html:root .chatEntryActionsGroup button svg,
+html:root .chatEntryActionsGroup button svg path {
+  fill: var(--smart-ink) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .chatEntryActions {
+  background: transparent !important;
+}
+
+html:root .chatEntryControls,
+html:root .chatEntryActionsContainer {
+  background: transparent !important;
+}
+
+html:root .chatFileUploadProgressBarContainer {
+  background: rgba(2, 4, 26, 0.6) !important;
+  border-radius: var(--smart-radius-pill) !important;
+}
+
+html:root .chatFileUploadProgressBar {
+  background: linear-gradient(90deg, var(--smart-accent-deep), var(--smart-accent-hi)) !important;
+  border-radius: var(--smart-radius-pill) !important;
+}
+
+html:root .chatFileUploadPreview {
+  background: var(--smart-surface) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius-sm) !important;
+}
+
+/* ============================================================================
+   4. TABS, ROOM LIST, UNREAD
+   ============================================================================ */
+
+html:root .chatTabSetContainer,
+html:root .ChatTabSetContainer,
+html:root .chatTabs,
+html:root .ChatTabs {
+  background: rgba(6, 9, 38, 0.94) !important;
+  border-bottom: 1px solid var(--smart-line) !important;
+}
+
+html:root .chatTab,
+html:root .ChatTab {
+  background: transparent !important;
+  color: var(--smart-ink-muted) !important;
+  border-radius: var(--smart-radius-sm) var(--smart-radius-sm) 0 0 !important;
+}
+
+html:root .chatTab.activeTab,
+html:root .chatTab.active,
+html:root .ChatTab.active,
+html:root .TabSearchButton:hover {
+  background: rgba(var(--smart-glow-rgb), 0.3) !important;
+  color: var(--smart-ink) !important;
+  box-shadow: inset 0 2px 0 var(--smart-rim) !important;
+}
+
+/* Unread is a filled badge with a heavier weight, not a flashing dot. */
+html:root .chatTabUnreadBadge,
+html:root .chatRoomTextChannelUnreadNumber,
+html:root .chatUnreadCircle {
+  background: var(--smart-accent) !important;
+  color: #ffffff !important;
+  border-radius: var(--smart-radius-pill) !important;
+  font-weight: 700;
+}
+
+html:root .chatRoomListContainer,
+html:root .chatRoomListContainerParent,
+html:root .chatRoomListGroupItem,
+html:root .ChatRoomListItem,
+html:root .ChatRoomListGroupItem {
+  background: transparent !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .chatRoomListGroupItem:hover,
+html:root .ChatRoomListItem:hover {
+  background: rgba(var(--smart-glow-rgb), 0.16) !important;
+}
+
+html:root .chatRoomListGroupItem.Selected,
+html:root .ChatRoomListItem.Selected,
+html:root .chatRoomGroupActiveChat {
+  background: rgba(var(--smart-glow-rgb), 0.32) !important;
+}
+
+html:root .chatRoomName,
+html:root .groupName,
+html:root .clanName {
+  color: var(--smart-ink) !important;
+}
+
+html:root .chatRoomMembers,
+html:root .chatRoomVoiceList {
+  background: rgba(2, 4, 26, 0.4) !important;
+  border-left: 1px solid var(--smart-line) !important;
+}
+
+html:root .ChatRoomSpeaker,
+html:root .ChatSpeaker,
+html:root .speaker {
+  border-radius: var(--smart-radius-sm) !important;
+}
+
+/* ============================================================================
+   5. EMOTICON PICKER AND POPUPS
+   ============================================================================ */
+
+html:root .emoticonPicker,
+html:root .emoticonPickerContainer,
+html:root .emojiPicker,
+html:root .emojiPickerContainer,
+html:root .emoticon_picker {
+  background: var(--smart-surface-solid) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius) !important;
+  box-shadow: var(--smart-shadow) !important;
+}
+
+html:root .emoticon,
+html:root .emoji {
+  border-radius: var(--smart-radius-sm) !important;
+}
+
+html:root .emoticon:hover,
+html:root .emoji:hover {
+  background: rgba(var(--smart-glow-rgb), 0.3) !important;
+}
+
+html:root .emojiCategoryHeader,
+html:root .emoticonCategoryHeader {
+  background: rgba(6, 9, 38, 0.9) !important;
+  color: var(--smart-ink-muted) !important;
+}

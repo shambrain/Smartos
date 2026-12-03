@@ -1,0 +1,157 @@
+/* ============================================================================
+   SMARTOS - Big Picture, Quick Access and the main menu
+   ----------------------------------------------------------------------------
+   Big Picture is a 10-foot interface: contrast and target size matter more than
+   subtlety. The water stays, the glass gets thinner and the focus ring is loud.
+
+   Selector set verified live against the 2.0 client on 2026-11-19. This Steam
+   build no longer uses the `.gamepadui_*` names; the stable component classes
+   are `BasicUI`, `BasicHome`, `BackgroundGlass`, `BasicFooter`, `LibraryItemBox`,
+   `QuickAccessMenu`, `Menu`, `Item`, `ActiveDot` and `gpfocus`/`FocusRingRoot`.
+
+   Scope note (measured, Millennium 3.6.3): Big Picture itself loads this sheet
+   and is themed. The Quick Access, main-menu and notification-toast views are
+   Chromium `browserviewpopup` targets and receive no Millennium CSS at all -
+   their stylesheet list contains only Steam's own files. The Quick Access and
+   main-menu rules below are kept because they are correct for hosts that do
+   inject there, but they cannot take effect in 3.6.3.
+   ============================================================================ */
+
+/* --- Base water -----------------------------------------------------------
+   BasicUI paints #000, BasicHome paints an opaque near-black radial and two
+   stacked BackgroundGlass layers paint rgba(0, 0, 0, 0.7). All three are
+   replaced here, so the palette - not Steam's black - is the floor. */
+
+html:root .BasicUI {
+  background-color: var(--smart-abyss) !important;
+  background-image:
+    radial-gradient(1200px 700px at 50% -16%, rgba(var(--smart-glow-rgb), 0.34), transparent 66%),
+    linear-gradient(180deg, var(--smart-bg-mid), var(--smart-bg-deep) 64%) !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root :is(.BasicHome, .MainNavMenuMainSplit, .GamepadPage, .AppDetailsMain, .Content) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html:root .BackgroundGlass,
+html:root .DrawBackground {
+  background-color: rgba(2, 4, 26, 0.25) !important;
+}
+
+/* --- Type and chrome ------------------------------------------------------ */
+
+html:root .BasicUI :is(h1, h2, h3) {
+  color: var(--smart-ink) !important;
+}
+
+html:root .Header {
+  color: var(--smart-ink) !important;
+}
+
+html:root .BasicFooter {
+  background: rgba(6, 9, 38, 0.92) !important;
+  border-top: 1px solid var(--smart-line) !important;
+}
+
+html:root .BottomSection {
+  background: rgba(var(--smart-tint-rgb), 0.18) !important;
+}
+
+/* Tiles fall back to Steam near-black while art is missing or still loading. */
+html:root .GreyBackground {
+  background-color: rgba(6, 9, 38, 0.9) !important;
+}
+
+/* --- Overlays and dialogs ------------------------------------------------- */
+
+html:root :is(.GamepadDialogOverlay, .FullModalOverlay, .ModalOverlayBackground) {
+  background: rgba(0, 2, 24, 0.72) !important;
+}
+
+html:root :is(.ModalOverlayContent, .GamepadDialogOverlay .Panel) {
+  background: linear-gradient(180deg, rgba(15, 20, 66, 0.98), rgba(6, 9, 38, 0.99)) !important;
+  border: 1px solid var(--smart-line-strong) !important;
+  border-radius: calc(var(--smart-radius) + 6px) !important;
+  box-shadow: var(--smart-shadow) !important;
+  color: var(--smart-ink) !important;
+}
+
+/* --- Focus: unmistakable from a sofa ------------------------------------- */
+
+html:root :is(.gpfocus, .gpfocuswithin) {
+  outline: 3px solid var(--smart-rim) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 7px rgba(var(--smart-glow-rgb), 0.42) !important;
+}
+
+html:root .FocusRingRoot {
+  color: var(--smart-rim) !important;
+}
+
+/* --- Quick Access ---------------------------------------------------------
+   Verified open with Ctrl+2. The whole flyout paints Steam #0e141b; the tab
+   rail, section titles and toggles are Steam white-alpha. */
+
+html:root .QuickAccessMenu {
+  background: rgba(6, 9, 38, 0.97) !important;
+  border-left: 1px solid var(--smart-line) !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .QuickAccessMenu .Menu {
+  background: transparent !important;
+}
+
+html:root .QuickAccessMenu .Selected {
+  background: rgba(var(--smart-glow-rgb), 0.34) !important;
+  border-radius: var(--smart-radius-sm) !important;
+  color: #ffffff !important;
+}
+
+html:root .QuickAccessMenu .PanelSectionTitle {
+  color: var(--smart-ink-muted) !important;
+}
+
+html:root .QuickAccessMenu .FieldLabel {
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .QuickAccessMenu .Toggle.On .ToggleRail {
+  background: rgba(var(--smart-glow-rgb), 0.85) !important;
+}
+
+html:root .QuickAccessMenu .ToggleSwitch {
+  background: #ffffff !important;
+}
+
+/* --- Main menu (its own popup target) ------------------------------------- */
+
+html:root .Menu.Panel:not(.QuickAccessMenu *) {
+  background: var(--smart-surface-solid) !important;
+  border: 1px solid var(--smart-line-strong) !important;
+  border-radius: var(--smart-radius) !important;
+  box-shadow: var(--smart-shadow) !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .Item.Panel {
+  background: transparent !important;
+  border-radius: var(--smart-radius-sm) !important;
+  color: var(--smart-ink-soft) !important;
+}
+
+html:root .Item.Panel:hover,
+html:root .Item.Active {
+  background: rgba(var(--smart-glow-rgb), 0.28) !important;
+  color: var(--smart-ink) !important;
+}
+
+html:root .Item.Active .ItemLabel {
+  color: #ffffff !important;
+}
+
+html:root .ActiveDot {
+  background: var(--smart-rim) !important;
+}

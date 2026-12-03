@@ -1,0 +1,23 @@
+/* Palette: Violet abyss - the original reference colours.
+   This is the default: abyssal navy shell, violet light, frost ink. It sets the
+   same names every other palette sets, so switching back restores the exact
+   values the theme shipped with. */
+:root:root {
+  --smart-bg-deep: #00021c;
+  --smart-bg-mid: #05082c;
+  --smart-bg-high: #151b58;
+  --smart-tint-rgb: 38, 45, 138;
+  --smart-tint-deep-rgb: 21, 27, 88;
+  --smart-glow-rgb: 89, 80, 157;
+  --smart-glow-deep-rgb: 67, 60, 139;
+  --smart-rim-rgb: 178, 178, 199;
+  --smart-rim: #b2b2c7;
+  --smart-accent: #59509d;
+  --smart-accent-hi: #6f66b8;
+  --smart-accent-deep: #433c8b;
+
+  --smart-ink: #f5f5f7;
+  --smart-ink-soft: #cfcfdb;
+  --smart-ink-muted: #9a9aab;
+  --smart-ink-faint: #6f6f80;
+}

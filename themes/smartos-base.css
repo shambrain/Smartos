@@ -1,0 +1,236 @@
+/* ============================================================================
+   SMARTOS - shared token and material layer
+   ----------------------------------------------------------------------------
+   Loaded into every Steam window through the `.*` patch so that every surface
+   can resolve var(--smart-*). Contains no layout, no art and no url() reference:
+   art lives in the surface sheets, which sit at the theme root and are the only
+   place where a relative asset path is proven to resolve.
+
+   Two independent axes, both resolved as custom properties:
+
+     Palette  (options/palette-*.css)  shell hue, ink and signal colour
+     Material (options/material-*.css) glass construction, rim and halo
+
+   Material sheets reference the palette tokens instead of hard-coding a hue, so
+   all three palettes combine with all six materials without repainting a
+   surface. The `Density` condition changes spacing knobs only.
+
+   There is no canvas and no animated art layer in this theme. The depth field
+   in `libraryroot.custom.css` is one static multi-stop background: one paint,
+   no per-frame work, nothing to stutter.
+   ============================================================================ */
+
+:root {
+  /* --- palette: Violet abyss (default) --------------------------------
+     The original reference palette, kept as the default so existing users see
+     the theme they chose. The other two palettes override these names only. */
+  --smart-bg-deep: var(--smart-bg-deep);
+  --smart-bg-mid: var(--smart-bg-mid);
+  --smart-bg-high: #151b58;
+  --smart-tint-rgb: 38, 45, 138;
+  --smart-tint-deep-rgb: 21, 27, 88;
+  --smart-glow-rgb: 89, 80, 157;
+  --smart-glow-deep-rgb: 67, 60, 139;
+  --smart-rim-rgb: 178, 178, 199;
+  --smart-rim: #b2b2c7;
+  --smart-accent: #59509d;
+  --smart-accent-hi: #6f66b8;
+  --smart-accent-deep: #433c8b;
+
+  /* --- text, contrast measured against --smart-bg-deep ------------------
+     frost 18.0:1 · soft 13.0:1 · mist 6.9:1 · faint 3.7:1 (decorative and
+     disabled only, never body copy). Measured for every palette in
+     `docs/AUDIT_REPORT.md`. */
+  --smart-ink: #f5f5f7;
+  --smart-ink-soft: #cfcfdb;
+  --smart-ink-muted: #9a9aab;
+  --smart-ink-faint: #6f6f80;
+
+  /* Reference aliases kept so a surface sheet can name a role rather than a
+     hex value. They follow the active palette. */
+  --smart-abyss: var(--smart-bg-deep);
+  --smart-frost: var(--smart-ink);
+  --smart-mist: var(--smart-ink-muted);
+  --smart-pale-mist: var(--smart-rim);
+
+  /* --- surfaces -------------------------------------------------------
+     Panels are barely differentiated from the depth field until their edge
+     catches light; only menus and dialogs are genuinely opaque. */
+  --smart-surface: rgba(var(--smart-tint-deep-rgb), 0.55);
+  --smart-surface-raised: rgba(var(--smart-tint-deep-rgb), 0.68);
+  --smart-surface-sunken: rgba(2, 4, 10, 0.45);
+  --smart-surface-solid: rgba(4, 6, 14, 0.94);
+  --smart-field: rgba(var(--smart-tint-rgb), 0.34);
+  --smart-line: rgba(var(--smart-rim-rgb), 0.14);
+  --smart-line-strong: rgba(var(--smart-rim-rgb), 0.28);
+
+  /* --- glass ----------------------------------------------------------
+     The `Material` condition swaps these knobs; nothing in the surface sheets
+     hard-codes a blur, tint or rim, so `Dense` really removes compositor work
+     instead of painting over it. Blur is applied only to the few large surfaces
+     named in `libraryroot`, never to every card.
+
+     The base is a *uniform* palette tint plus one fixed-height sheen. A vertical
+     ramp across the whole element looks right on a 200 px panel and wrong on a
+     1400 px shelf (its top stays bright); the fixed 72 px sheen is height-safe.
+     A flat colour also paints far less than a full-height gradient.
+
+     This is CSS translucency. It is not Windows Mica or Acrylic, and the
+     boundary is documented in `docs/AUDIT_REPORT.md`. */
+  --smart-glass-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 72px),
+    rgba(var(--smart-tint-deep-rgb), 0.86);
+  --smart-glass-filter: blur(10px) saturate(120%);
+  --smart-glass-rim: rgba(var(--smart-rim-rgb), 0.26);
+  --smart-glass-sheen: rgba(255, 255, 255, 0.12);
+  /* A whole-shadow token: only a material that asks for a halo pays for it. */
+  --smart-glass-glow: 0 0 22px -14px rgba(var(--smart-glow-rgb), 0.45);
+
+  /* --- window frame ----------------------------------------------------
+     The title band is real Steam DOM. Its paint is tokenised for the same
+     reason as the glass: a material layers a specular sweep over the same
+     gradient instead of overriding a hard-coded background. */
+  --smart-frame-bg: linear-gradient(180deg,
+      rgba(var(--smart-tint-rgb), 0.26) 0%,
+      rgba(4, 6, 10, 0.9) 100%);
+  --smart-control-hover: radial-gradient(circle at 50% 50%,
+      rgba(var(--smart-rim-rgb), 0.34) 0%,
+      rgba(var(--smart-rim-rgb), 0) 70%);
+
+  /* --- light ---------------------------------------------------------- */
+  --smart-focus: rgba(var(--smart-rim-rgb), 0.92);
+  --smart-accent-ink: var(--smart-ink);
+
+  /* --- type -----------------------------------------------------------
+     One locally bundled display face, Tektur (SIL OFL 1.1, licence and font
+     file in `assets/fonts/`). It is used for nav labels and section headings
+     only; body copy stays on Steam's Motiva Sans so dense text keeps its
+     rhythm. The variable file is 12 KB and ships with the theme. */
+  --smart-font-display: "Tektur", "Motiva Sans", "Segoe UI", sans-serif;
+
+  /* --- geometry ------------------------------------------------------- */
+  --smart-radius: 12px;
+  --smart-radius-sm: 8px;
+  --smart-radius-pill: 999px;
+  --smart-shadow: 0 18px 44px -18px rgba(0, 2, 10, 0.9);
+  --smart-halo: 0 0 0 1px rgba(var(--smart-rim-rgb), 0.14),
+      0 12px 32px -14px rgba(var(--smart-glow-rgb), 0.45);
+
+  /* --- spacing knobs, changed by the `Density` condition --------------
+     Each one is consumed by exactly one rule in `libraryroot.custom.css`, so
+     switching density changes real geometry instead of setting a variable that
+     nothing reads:
+       nav-pad-y    -> .SuperNavMenu .MenuButton padding
+       row-pad-y    -> .GameListEntryContainer padding
+       shelf-gap    -> .LibraryHome .Showcase margin
+       section-gap  -> .LibraryHome .ShowcaseHeader margin */
+  --smart-nav-pad-y: 7px;
+  --smart-row-pad-y: 5px;
+  --smart-shelf-gap: 18px;
+  --smart-section-gap: 12px;
+
+  /* --- interaction ---------------------------------------------------- */
+  --smart-transition: 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  --smart-edge-alpha: 0.5;
+  --smart-halo-alpha: 0.22;
+}
+
+/* ---------------------------------------------------------------------------
+   1. Typography
+   Tektur (SIL OFL 1.1) ships locally in `assets/fonts/` and is declared in
+   `libraryroot.custom.css`, the URL-rooted sheet. It carries navigation labels
+   and section headings; body copy deliberately stays on Steam's Motiva Sans so
+   dense text keeps its rhythm and every non-latin script falls back cleanly.
+   --------------------------------------------------------------------------- */
+
+html:root body {
+  color: var(--smart-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Wide-tracked micro labels, as used by the original wallpaper's clock line. */
+html:root .smart-eyebrow {
+  font-family: var(--smart-font-display);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--smart-ink-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   2. Controls: one shared material recipe, applied by element rather than by
+   hashed class so it survives Steam's churn.
+   --------------------------------------------------------------------------- */
+
+html:root :is(select, textarea, input[type="text"], input[type="search"]) {
+  background-color: var(--smart-field) !important;
+  border: 1px solid var(--smart-line) !important;
+  border-radius: var(--smart-radius-sm) !important;
+  color: var(--smart-ink) !important;
+  caret-color: var(--smart-accent-hi);
+}
+
+html:root :is(select, textarea, input[type="text"], input[type="search"]):focus {
+  border-color: var(--smart-line-strong) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 1px rgba(var(--smart-glow-rgb), 0.55),
+      0 0 18px -6px rgba(var(--smart-glow-rgb), 0.7);
+}
+
+/* One focus language for the whole client. A ring, not a colour swap, so a
+   focused control is never mistaken for a selected one. */
+html:root :focus-visible {
+  outline: 2px solid var(--smart-focus) !important;
+  outline-offset: 2px !important;
+}
+
+html:root ::selection {
+  background: rgba(var(--smart-glow-rgb), 0.55);
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------------------------
+   3. Scrollbars - low contrast at rest, discoverable on hover.
+   --------------------------------------------------------------------------- */
+
+html:root * {
+  scrollbar-color: rgba(var(--smart-rim-rgb), 0.34) rgba(2, 4, 10, 0.35);
+  scrollbar-width: thin;
+}
+
+html:root ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html:root ::-webkit-scrollbar-track {
+  background: rgba(2, 4, 10, 0.35);
+}
+
+html:root ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,
+      rgba(var(--smart-rim-rgb), 0.42),
+      rgba(var(--smart-glow-rgb), 0.42));
+  box-shadow: 0 0 8px -2px rgba(var(--smart-glow-rgb), 0.8);
+  border-radius: var(--smart-radius-pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+html:root ::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--smart-rim-rgb), 0.5);
+  background-clip: content-box;
+}
+
+/* The OS setting always wins, and it wins over every option sheet because the
+   option sheets only change the knobs this rule multiplies. */
+@media (prefers-reduced-motion: reduce) {
+  html:root :is(*, *::before, *::after) {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

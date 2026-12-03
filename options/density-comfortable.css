@@ -1,0 +1,9 @@
+/* Density: Comfortable - the default rhythm.
+   Values are explicit, so switching back from Compact restores the original
+   spacing through the same four knobs `libraryroot.custom.css` consumes. */
+:root:root {
+  --smart-nav-pad-y: 7px;
+  --smart-row-pad-y: 5px;
+  --smart-shelf-gap: 18px;
+  --smart-section-gap: 12px;
+}

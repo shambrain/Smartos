@@ -1,0 +1,28 @@
+/* Material: Frost - the Vista reading, rebuilt in CSS.
+   A bright specular sweep across the top 120 px and the lowest tint alpha of the
+   set. It is deliberately the most transparent material; text surfaces keep
+   their own opaque fill, so only large panels carry the effect. */
+:root:root {
+  --smart-glass-bg:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.22) 0,
+      rgba(255, 255, 255, 0.02) 64px,
+      rgba(255, 255, 255, 0) 120px),
+    rgba(var(--smart-tint-deep-rgb), 0.74);
+
+  --smart-glass-filter: blur(18px) saturate(150%) brightness(1.03);
+  --smart-glass-rim: rgba(255, 255, 255, 0.38);
+  --smart-glass-sheen: rgba(255, 255, 255, 0.40);
+  --smart-glass-glow: 0 0 30px -12px rgba(var(--smart-glow-rgb), 0.5);
+
+  --smart-frame-bg:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(var(--smart-tint-rgb), 0.30) 42%,
+      rgba(6, 9, 18, 0.82) 100%);
+
+  --smart-control-hover: radial-gradient(circle at 50% 50%,
+      rgba(255, 255, 255, 0.46) 0%,
+      rgba(var(--smart-glow-rgb), 0.20) 64%,
+      rgba(var(--smart-glow-rgb), 0) 72%);
+}

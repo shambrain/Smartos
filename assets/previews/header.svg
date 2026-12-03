@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 620" width="1920" height="620">
+  <title>Bioluminescent - theme header</title>
+  <defs>
+    <linearGradient id="hdrBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f3d"/>
+      <stop offset="55%" stop-color="#05082c"/>
+      <stop offset="100%" stop-color="#00021c"/>
+    </linearGradient>
+    <radialGradient id="hdrGlow" cx="74%" cy="34%" r="46%">
+      <stop offset="0%" stop-color="#59509d" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#00021c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hdrBell" cx="50%" cy="34%" r="72%">
+      <stop offset="0%" stop-color="#8d84d9" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#59509d" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#262d8a" stop-opacity="0.02"/>
+    </radialGradient>
+    <linearGradient id="hdrRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfc9ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#eae7ff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#cfc9ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hdrFil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfc9ff" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#433c8b" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="hdrBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="620" fill="url(#hdrBg)"/>
+  <rect width="1920" height="620" fill="url(#hdrGlow)"/>
+
+  <!-- organism, right side -->
+  <g transform="translate(1330 96)">
+    <ellipse cx="260" cy="210" rx="250" ry="170" fill="url(#hdrGlow)" filter="url(#hdrBlur)"/>
+    <path d="M60 300 C60 170 160 90 260 90 C360 90 460 170 460 300
+             C430 281 410 303 380 293 C350 283 330 307 300 297
+             C270 287 250 311 220 301 C190 291 170 313 140 303
+             C115 295 88 309 60 300 Z" fill="url(#hdrBell)"/>
+    <path d="M60 300 C88 309 115 295 140 303 C170 313 190 291 220 301
+             C250 311 270 287 300 297 C330 307 350 283 380 293
+             C410 303 430 281 460 300" fill="none" stroke="url(#hdrRim)" stroke-width="2.4" stroke-linecap="round"/>
+    <g fill="none" stroke="url(#hdrFil)" stroke-linecap="round">
+      <path d="M150 296 C138 360 168 410 146 470" stroke-width="1.8"/>
+      <path d="M240 300 C256 366 228 424 250 480" stroke-width="1.4"/>
+      <path d="M330 300 C316 362 344 418 322 476" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <!-- wordmark -->
+  <g font-family="Segoe UI Variable Display, Segoe UI, system-ui, sans-serif">
+    <text x="150" y="268" font-size="86" font-weight="200" letter-spacing="16" fill="#f5f5f7">BIOLUMINESCENT</text>
+    <text x="153" y="332" font-size="19" font-weight="300" letter-spacing="7" fill="#b2b2c7">A QUIET DEEP-OCEAN STEAM THEME</text>
+    <rect x="152" y="368" width="360" height="1" fill="#59509d" opacity="0.7"/>
+    <text x="153" y="412" font-size="15" font-weight="300" letter-spacing="3" fill="#9a9aab">ABYSSAL NAVY · VIOLET LIGHT · ABYSS-GLASS</text>
+  </g>
+
+  <!-- sparse motes -->
+  <g fill="#cfc9ff">
+    <circle cx="620" cy="140" r="2" opacity="0.3"/>
+    <circle cx="980" cy="96" r="1.4" opacity="0.24"/>
+    <circle cx="1180" cy="230" r="2.6" opacity="0.2"/>
+    <circle cx="760" cy="470" r="1.8" opacity="0.22"/>
+    <circle cx="1680" cy="520" r="2.2" opacity="0.18"/>
+    <circle cx="420" cy="520" r="1.2" opacity="0.26"/>
+  </g>
+</svg>

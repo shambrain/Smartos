@@ -1,0 +1,23 @@
+/* Palette: Cobalt amber - deep cobalt shell, warm signal.
+   A narrow blue family for surfaces with a single amber accent for controls and
+   progress. Contrast on #030d22: ink 17.8:1, soft 13.5:1, muted 7.6:1,
+   faint 3.9:1. */
+:root:root {
+  --smart-bg-deep: #030d22;
+  --smart-bg-mid: #061733;
+  --smart-bg-high: #0e2a5c;
+  --smart-tint-rgb: 22, 58, 140;
+  --smart-tint-deep-rgb: 14, 34, 86;
+  --smart-glow-rgb: 240, 166, 64;
+  --smart-glow-deep-rgb: 176, 110, 30;
+  --smart-rim-rgb: 236, 196, 140;
+  --smart-rim: #ecc48c;
+  --smart-accent: #f0a63c;
+  --smart-accent-hi: #ffc36b;
+  --smart-accent-deep: #b06e1e;
+
+  --smart-ink: #f8f5ee;
+  --smart-ink-soft: #ded7c8;
+  --smart-ink-muted: #a9a292;
+  --smart-ink-faint: #776f60;
+}

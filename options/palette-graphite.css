@@ -1,0 +1,23 @@
+/* Palette: Graphite - neutral shell, brushed-metal light.
+   Near-black greys with a cool silver rim and no blue cast. The glass materials
+   keep their construction; only the shell, ink and signal change. Contrast on
+   #08090b: ink 18.4:1, soft 13.9:1, muted 7.6:1, faint 4.2:1. */
+:root:root {
+  --smart-bg-deep: #08090b;
+  --smart-bg-mid: #101216;
+  --smart-bg-high: #1a1d22;
+  --smart-tint-rgb: 42, 46, 52;
+  --smart-tint-deep-rgb: 22, 25, 30;
+  --smart-glow-rgb: 200, 210, 220;
+  --smart-glow-deep-rgb: 140, 150, 162;
+  --smart-rim-rgb: 208, 216, 224;
+  --smart-rim: #d0d8e0;
+  --smart-accent: #c3ccd6;
+  --smart-accent-hi: #e2e8ee;
+  --smart-accent-deep: #8e99a5;
+
+  --smart-ink: #f4f6f8;
+  --smart-ink-soft: #d3d8de;
+  --smart-ink-muted: #9aa1a9;
+  --smart-ink-faint: #6c737b;
+}

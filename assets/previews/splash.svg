@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Bioluminescent - theme splash</title>
+  <defs>
+    <linearGradient id="splBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f3d"/>
+      <stop offset="48%" stop-color="#070a30"/>
+      <stop offset="100%" stop-color="#00021c"/>
+    </linearGradient>
+    <radialGradient id="splGlow" cx="50%" cy="30%" r="52%">
+      <stop offset="0%" stop-color="#59509d" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#00021c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="splBell" cx="50%" cy="32%" r="74%">
+      <stop offset="0%" stop-color="#8d84d9" stop-opacity="0.55"/>
+      <stop offset="58%" stop-color="#59509d" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#262d8a" stop-opacity="0.02"/>
+    </radialGradient>
+    <radialGradient id="splCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5f5f7" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#b2b2c7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="splRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfc9ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#eae7ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#cfc9ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="splFil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfc9ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#433c8b" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="splBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#splBg)"/>
+  <rect width="1920" height="1080" fill="url(#splGlow)"/>
+
+  <!-- centrepiece organism -->
+  <g transform="translate(560 180) scale(1.15)">
+    <ellipse cx="360" cy="300" rx="360" ry="250" fill="url(#splGlow)" filter="url(#splBlur)"/>
+    <path d="M120 420 C120 250 250 150 360 150 C470 150 600 250 600 420
+             C560 396 534 424 498 411 C462 398 436 428 400 415
+             C364 402 338 432 302 419 C266 406 240 434 204 421
+             C172 410 146 428 120 420 Z" fill="url(#splBell)"/>
+    <ellipse cx="360" cy="318" rx="108" ry="66" fill="url(#splCore)" filter="url(#splBlur)"/>
+    <path d="M120 420 C146 428 172 410 204 421 C240 434 266 406 302 419
+             C338 432 364 402 400 415 C436 428 462 398 498 411
+             C534 424 560 396 600 420" fill="none" stroke="url(#splRim)" stroke-width="3" stroke-linecap="round"/>
+    <g fill="none" stroke="url(#splFil)" stroke-linecap="round">
+      <path d="M216 416 C200 510 238 574 210 654" stroke-width="2.6"/>
+      <path d="M330 422 C352 512 318 588 344 664" stroke-width="2"/>
+      <path d="M452 422 C434 506 468 578 442 656" stroke-width="2.3"/>
+      <path d="M546 412 C566 500 528 566 552 640" stroke-width="1.7"/>
+    </g>
+  </g>
+
+  <g font-family="Segoe UI Variable Display, Segoe UI, system-ui, sans-serif">
+    <text x="960" y="880" text-anchor="middle" font-size="64" font-weight="200" letter-spacing="14" fill="#f5f5f7">BIOLUMINESCENT</text>
+    <text x="960" y="930" text-anchor="middle" font-size="17" font-weight="300" letter-spacing="6" fill="#9a9aab">LIGHT THAT COMES FROM SOMETHING ALIVE</text>
+  </g>
+
+  <g fill="#cfc9ff">
+    <circle cx="320" cy="250" r="2.4" opacity="0.3"/>
+    <circle cx="1520" cy="320" r="3" opacity="0.22"/>
+    <circle cx="1420" cy="760" r="2" opacity="0.26"/>
+    <circle cx="480" cy="800" r="1.6" opacity="0.24"/>
+    <circle cx="1080" cy="180" r="1.8" opacity="0.2"/>
+  </g>
+</svg>

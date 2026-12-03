@@ -1,0 +1,25 @@
+/* Material: Dense - no backdrop filter.
+   Maximum readability and the lowest compositor cost: the panels become almost
+   opaque and the blur is removed entirely rather than reduced. This is the
+   material to choose on a machine where translucency stutters. The palette tint
+   survives as a faint wash, so Dense is not a second, neutral theme. */
+:root:root {
+  --smart-glass-bg:
+    linear-gradient(180deg,
+      rgba(var(--smart-tint-rgb), 0.30) 0,
+      rgba(var(--smart-tint-rgb), 0.18) 64px,
+      rgba(var(--smart-tint-rgb), 0.12) 100%),
+    rgba(4, 7, 12, 0.97);
+
+  --smart-glass-filter: none;
+  --smart-glass-rim: rgba(var(--smart-rim-rgb), 0.24);
+  --smart-glass-sheen: rgba(255, 255, 255, 0.06);
+  --smart-glass-glow: 0 0 0 0 rgba(0, 0, 0, 0);
+
+  --smart-frame-bg:
+    linear-gradient(180deg,
+      rgba(var(--smart-tint-rgb), 0.34) 0%,
+      rgba(3, 5, 10, 0.97) 100%);
+
+  --smart-control-hover: rgba(var(--smart-rim-rgb), 0.22);
+}

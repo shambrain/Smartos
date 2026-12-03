@@ -1,0 +1,25 @@
+/* Material: Obsidian - smoked glass with a crisp metal edge.
+   The default. A fixed-height white top-light over one uniform palette tint;
+   the fill does not ramp with element height, so a 1400 px shelf and a 40 px
+   bar read as the same material. Base tint follows the palette. */
+:root:root {
+  --smart-glass-bg:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.06) 0,
+      rgba(255, 255, 255, 0) 72px),
+    rgba(var(--smart-tint-deep-rgb), 0.86);
+
+  --smart-glass-filter: blur(10px) saturate(120%);
+  --smart-glass-rim: rgba(var(--smart-rim-rgb), 0.26);
+  --smart-glass-sheen: rgba(255, 255, 255, 0.12);
+  --smart-glass-glow: 0 0 22px -14px rgba(var(--smart-glow-rgb), 0.45);
+
+  --smart-frame-bg:
+    linear-gradient(180deg,
+      rgba(var(--smart-tint-rgb), 0.26) 0%,
+      rgba(4, 6, 10, 0.9) 100%);
+
+  --smart-control-hover: radial-gradient(circle at 50% 50%,
+      rgba(var(--smart-rim-rgb), 0.34) 0%,
+      rgba(var(--smart-rim-rgb), 0) 70%);
+}

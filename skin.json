@@ -1,0 +1,202 @@
+{
+  "name": "Smartos",
+  "author": "shambrain",
+  "description": "A material-first Steam shell. Six CSS glass materials and three palettes over one static depth field, a painted smart strip across the real window chrome, and a compact layout built from the most common Steam complaints. No canvas, no animated background and no remote assets: the theme is paint and spacing only.",
+  "version": "2.0.0",
+  "header_image": "assets/previews/header.svg",
+  "splash_image": "assets/previews/splash.svg",
+  "tags": [
+    "Dark",
+    "Glass",
+    "Material",
+    "Minimal",
+    "Compact",
+    "Accessible",
+    "Performance"
+  ],
+  "github": {
+    "owner": "shambrain",
+    "repo_name": "Smartos"
+  },
+  "Patches": [
+    {
+      "MatchRegexString": ".*",
+      "TargetCss": "themes/smartos-base.css"
+    },
+    {
+      "MatchRegexString": "^Steam$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^OverlayBrowser_Browser$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^SP Overlay:",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "Supernav$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^notificationtoasts_",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^SteamBrowser_Find$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^OverlayTab\\d+_Find$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "Menu$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": ".ModalDialogPopup",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": ".FullModalOverlay",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^Steam Big Picture Mode$",
+      "TargetCss": "bigpicture.custom.css"
+    },
+    {
+      "MatchRegexString": "^QuickAccess_",
+      "TargetCss": "bigpicture.custom.css"
+    },
+    {
+      "MatchRegexString": "^MainMenu_",
+      "TargetCss": "bigpicture.custom.css"
+    },
+    {
+      "MatchRegexString": ".friendsui-container",
+      "TargetCss": "friends.custom.css"
+    },
+    {
+      "MatchRegexString": "^https:\\/\\/store\\.steampowered\\.com\\/.*",
+      "TargetCss": "webkit.css"
+    },
+    {
+      "MatchRegexString": "^https:\\/\\/steamcommunity\\.com\\/.*",
+      "TargetCss": "webkit.css"
+    }
+  ],
+  "Conditions": {
+    "Palette": {
+      "description": "The shell hue. Violet abyss is the original reference palette; Graphite is neutral near-black with a silver rim; Cobalt amber pairs a deep cobalt shell with one warm signal colour. Every palette works with every material.",
+      "tab": "Appearance",
+      "default": "Violet abyss",
+      "values": {
+        "Violet abyss": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "options/palette-abyss.css"
+          }
+        },
+        "Graphite": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "options/palette-graphite.css"
+          }
+        },
+        "Cobalt amber": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "options/palette-amber.css"
+          }
+        }
+      }
+    },
+    "Material": {
+      "description": "How the surfaces are built. Obsidian is smoked glass with a crisp metal edge; Frost is the bright Vista specular reading; Nacre lays a mother-of-pearl interference sweep; Prism paints refracted light through cut glass; Mercury is a liquid-metal conic sweep; Dense removes the backdrop blur for maximum readability and the lowest compositor cost.",
+      "tab": "Appearance",
+      "default": "Obsidian",
+      "values": {
+        "Obsidian": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "options/material-obsidian.css"
+          }
+        },
+        "Frost": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "options/material-frost.css"
+          }
+        },
+        "Nacre": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "options/material-nacre.css"
+          }
+        },
+        "Prism": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "options/material-prism.css"
+          }
+        },
+        "Mercury": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "options/material-mercury.css"
+          }
+        },
+        "Dense": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "options/material-dense.css"
+          }
+        }
+      }
+    },
+    "Density": {
+      "description": "Comfortable is the original rhythm. Compact reduces row height, shelf spacing and heading margins so more of the library fits on screen; no control is removed and no hit target shrinks below its icon.",
+      "tab": "Layout",
+      "default": "Comfortable",
+      "values": {
+        "Comfortable": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "options/density-comfortable.css"
+          }
+        },
+        "Compact": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "options/density-compact.css"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/* Density: Compact - more games per screen, same hit targets.
+   Only vertical rhythm changes, and it changes through the same four knobs the
+   comfortable sheet sets, so switching back is exact. No element changes width,
+   no control is removed, and the navigation pill stays at least 26 px tall. */
+:root:root {
+  --smart-nav-pad-y: 4px;
+  --smart-row-pad-y: 2px;
+  --smart-shelf-gap: 10px;
+  --smart-section-gap: 6px;
+}
